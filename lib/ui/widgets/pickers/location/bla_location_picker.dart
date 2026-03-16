@@ -1,17 +1,22 @@
-import 'package:blabla/services/location_service.dart';
 import 'package:blabla/ui/widgets/display/bla_divider.dart';
 import 'package:flutter/material.dart';
 
-import '../../../model/ride/locations.dart';
-import '../../theme/theme.dart';
+import '../../../../model/ride/locations.dart';
+import '../../../theme/theme.dart';
+import '../../../../data/repositories/location/location_repository.dart';
 
 ///
 /// A  Location Picker is a view to pick a Location:
 ///
 class BlaLocationPicker extends StatefulWidget {
-  const BlaLocationPicker({super.key, required this.initLocation});
+  const BlaLocationPicker({
+    super.key,
+    required this.initLocation,
+    required this.locationRepository,
+  });
 
   final Location? initLocation; // optional initial location
+  final LocationRepository locationRepository;
 
   @override
   State<BlaLocationPicker> createState() => _BlaLocationPickerState();
@@ -19,6 +24,7 @@ class BlaLocationPicker extends StatefulWidget {
 
 class _BlaLocationPickerState extends State<BlaLocationPicker> {
   String currentSearchText = "";
+  List<Location> allLocations = [];
 
   void onTap(Location location) {
     Navigator.pop<Location>(context, location);
@@ -32,6 +38,7 @@ class _BlaLocationPickerState extends State<BlaLocationPicker> {
   void initState() {
     super.initState();
 
+    allLocations = widget.locationRepository.getLocations();
     // Initilize the search bar if any initial location
     if (widget.initLocation != null) {
       setState(() {
@@ -50,7 +57,7 @@ class _BlaLocationPickerState extends State<BlaLocationPicker> {
     if (currentSearchText.length < 2) {
       return [];
     }
-    return LocationsService.availableLocations
+    return allLocations
         .where(
           (location) => location.name.toUpperCase().contains(
             currentSearchText.toUpperCase(),
