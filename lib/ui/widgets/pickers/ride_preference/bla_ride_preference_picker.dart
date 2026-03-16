@@ -1,4 +1,5 @@
 import 'package:blabla/data/repositories/location/location_repository.dart';
+import 'package:blabla/ui/states/ride_preference_state.dart';
 import 'package:blabla/ui/widgets/buttons/bla_button.dart';
 import 'package:blabla/ui/widgets/display/bla_divider.dart';
 import 'package:flutter/material.dart';
@@ -23,11 +24,13 @@ import '../seat/bla_seat_picker.dart';
 class BlaRidePreferencePicker extends StatefulWidget {
   final RidePreference? initRidePreference; // optional initial preference.
   final LocationRepository locationRepository;
+  final RidePreferenceState ridePreferenceState;
   const BlaRidePreferencePicker({
     super.key,
     this.initRidePreference,
     required this.onRidePreferenceSelected,
-    required this.locationRepository
+    required this.locationRepository,
+    required this.ridePreferenceState
   });
 
   final ValueChanged<RidePreference> onRidePreferenceSelected;
@@ -101,8 +104,9 @@ class _BlaRidePreferencePickerState extends State<BlaRidePreferencePicker> {
     // 1- Select a arrival
     Location? selectedLocation = await Navigator.of(context).push<Location>(
       AnimationUtils.createBottomToTopRoute(
-        BlaLocationPicker(initLocation: arrival,
-        locationRepository: widget.locationRepository,
+        BlaLocationPicker(
+          initLocation: arrival,
+          locationRepository: widget.locationRepository,
         ),
       ),
     );
@@ -121,7 +125,7 @@ class _BlaRidePreferencePickerState extends State<BlaRidePreferencePicker> {
       AnimationUtils.createRightToLeftRoute(
         BlaSeatPicker(
           initSeats: requestedSeats,
-          maxSeat: RidePrefsService.maxAllowedSeats,
+          maxSeat: widget.ridePreferenceState.maxAllowSeats,
         ),
       ),
     );
