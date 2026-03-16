@@ -1,15 +1,22 @@
-
 import 'package:flutter/material.dart';
 import 'ui/screens/home/home_screen.dart';
 import 'ui/theme/theme.dart';
-
-void main() {
-   runApp(const BlaBlaApp()); 
-}
+import 'data/repositories/location/location_repository.dart';
+import 'data/repositories/ride/ride_repository.dart';
+import 'data/repositories/ride_preference/ride_preference_repository.dart';
 
 
 class BlaBlaApp extends StatelessWidget {
-  const BlaBlaApp({super.key});
+  final LocationRepository locationRepository;
+  final RideRepository rideRepository;
+  final RidePreferenceRepository ridePreferenceRepository;
+
+  const BlaBlaApp({
+    super.key,
+    required this.locationRepository,
+    required this.rideRepository,
+    required this.ridePreferenceRepository,
+  });
 
   @override
   Widget build(BuildContext context) {
