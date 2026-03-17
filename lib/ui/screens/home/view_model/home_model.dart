@@ -9,12 +9,15 @@ class HomeModel extends ChangeNotifier {
     ridePreferenceState.addListener(onStateUpdated);
   }
 
+  RidePreferenceState get state => ridePreferenceState;
+
   void onStateUpdated() {
     notifyListeners();
   }
 
   RidePreference? get currentRidePreference =>
       ridePreferenceState.currentPreference;
+
   List<RidePreference> get preferenceHistory =>
       ridePreferenceState.preferenceHistory;
 
@@ -24,7 +27,7 @@ class HomeModel extends ChangeNotifier {
 
   @override
   void dispose() {
-    super.dispose();
     ridePreferenceState.removeListener(onStateUpdated);
+    super.dispose();
   }
 }
